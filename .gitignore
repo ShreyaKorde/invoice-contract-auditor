@@ -1,0 +1,17 @@
+# Secrets - NEVER commit these
+.env
+.streamlit/secrets.toml
+
+# Environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local data
+*.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

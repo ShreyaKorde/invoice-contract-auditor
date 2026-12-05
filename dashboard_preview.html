@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invoice &amp; Contract Auditor – Preview</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--amber:#d97706;
+--high:#fde2e2;--med:#fff3cd;--low:#e0efff;--rowtext:#1f2937;--side:#eef0f4;--code:#f3f4f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--card:#161b24;--text:#e5e7eb;--muted:#9ca3af;--line:#2a3140;--amber:#f59e0b;--side:#1a1f2b;--code:#0b0e14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1117;--card:#161b24;--text:#e5e7eb;--muted:#9ca3af;--line:#2a3140;--amber:#f59e0b;--side:#1a1f2b;--code:#0b0e14;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:250px;background:var(--side);padding:18px;border-right:1px solid var(--line);flex:none}
+aside h3{margin:0 0 8px;font-size:15px} aside .s{margin:14px 0;font-size:13px;color:var(--muted)}
+.btn{display:inline-block;background:#ff4b4b;color:#fff;border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px}
+.pill{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--card);font-size:13px;margin-top:6px}
+main{flex:1;padding:22px 28px;min-width:0;max-width:1200px}
+h1{margin:0;font-size:26px} .cap{color:var(--muted);margin:2px 0 16px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.k small{color:var(--muted);display:block}.k b{font-size:24px}.k .st{font-size:19px;color:var(--amber)}
+.d{color:#dc2626;font-size:13px}
+.info{background:var(--code);border-left:4px solid #3b82f6;padding:10px 14px;border-radius:6px;margin:12px 0}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:900px}
+th{text-align:left;padding:8px;border-bottom:2px solid var(--line);color:var(--muted)}
+td{padding:8px;vertical-align:top;color:var(--rowtext)}
+tr.HIGH td{background:var(--high);color:#1f2937}tr.MEDIUM td{background:var(--med);color:#1f2937}tr.LOW td{background:var(--low);color:#1f2937}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+summary{cursor:pointer;font-weight:600}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font-size:12.5px;white-space:pre-wrap;margin:10px 0 0}
+.note{font-size:12px;color:var(--muted);margin-top:18px}
+@media(max-width:800px){.layout{flex-direction:column}aside{width:auto}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <h3>⚙️ Settings</h3>
+  <div class="pill">AI service API key ••••••</div>
+  <div class="s">☑ Log audits to history</div>
+  <h3>🧪 Demo</h3>
+  <span class="btn">Load Demo Data</span>
+  <div class="s">1 contract + 2 invoices. Runs offline, no API key required.</div>
+  <h3>🗂️ Audit history</h3>
+  <div class="pill">#2 INV-2025-0187 · FLAGGED</div>
+  <div class="pill">#1 INV-2025-0142 · APPROVED</div>
+</aside>
+<main>
+  <h1>🧾 Invoice &amp; Contract Discrepancy Auditor</h1>
+  <p class="cap">LLM for extraction and drafting. Pure Python for every calculation and date check.</p>
+  <div class="demo"><b>Demo data loaded</b><span class="pill">Invoice 2 - INV-2025-0187 (subtle overcharges)</span><span class="btn">Run Demo Audit</span></div>
+
+  <h2 style="font-size:19px">Audit result – Northwind Digital Solutions LLC / INV-2025-0187</h2>
+  <div class="kpis">
+    <div class="k"><small>Audit Status</small><span class="st"><b style="font-size:19px">⚠️ FLAGGED FOR REVIEW</b></span></div>
+    <div class="k"><small>Billed Total</small><b>$32,938.31</b></div>
+    <div class="k"><small>Verified Total</small><b>$30,064.27</b></div>
+    <div class="k"><small>Potential Savings / Overcharge</small><b>$2,874.04</b><div class="d">▲ 8.7% of billed</div></div>
+  </div>
+  <div class="info">4 discrepancies found (Missing Volume Discount, Rate Overcharge, Tax on Disputed Amounts, Unapproved Line Item). Total overcharge: $2,874.04 (8.7% of billed total).</div>
+
+  <h2 style="font-size:19px">Discrepancies</h2>
+  <div class="wrap"><table>
+    <tr><th>Severity</th><th>Issue Type</th><th>Item</th><th>Expected Value (Contract)</th><th>Billed Value (Invoice)</th><th>Variance ($)</th><th>Contract Citation</th></tr>
+    <tr class="HIGH"><td>HIGH</td><td>Unapproved Line Item</td><td>Line 5: Emergency On-Call Surcharge</td><td>Not in contract rate schedule</td><td>1 x $750.00 = $750.00</td><td class="n">+750.00</td><td>Section 6.1: "Services not listed in Section 3 may not be billed without a written change order signed by both parties."</td></tr>
+    <tr class="MEDIUM"><td>MEDIUM</td><td>Missing Volume Discount</td><td>Line 1: Senior Software Engineer</td><td>$135.00 per hour (10% off at &gt;= 100)</td><td>$150.00 per hour for 110 hour(s)</td><td class="n">+1,650.00</td><td>Section 4.1: "Where 100 or more Senior Software Engineer hours are billed on a single invoice, a 10% discount shall apply to the hourly rate for all such hours."</td></tr>
+    <tr class="MEDIUM"><td>MEDIUM</td><td>Rate Overcharge</td><td>Line 2: Junior Software Engineer</td><td>$95.00 per hour</td><td>$98.00 per hour</td><td class="n">+255.00</td><td>Section 3.2: "Junior Software Engineer services shall be billed at a rate of $95.00 per hour."</td></tr>
+    <tr class="LOW"><td>LOW</td><td>Tax on Disputed Amounts</td><td>Tax amount</td><td>$2,291.27 (8.25% of verified subtotal $27,773.00)</td><td>$2,510.31</td><td class="n">+219.04</td><td>Section 5.1: "Sales tax shall be charged at 8.25%, which is the only tax rate permitted under this Agreement."</td></tr>
+  </table></div>
+
+  <details><summary>🔍 JSON Inspector (extracted Pydantic schemas)</summary>
+<pre>{
+  "invoice_number": "INV-2025-0187",
+  "vendor_name": "Northwind Digital Solutions LLC",
+  "invoice_date": "2025-03-04",
+  "billing_period_start": "2025-02-01",
+  "billing_period_end": "2025-02-28",
+  "line_items": [
+    {"description": "Senior Software Engineer", "quantity": 110, "unit_price": 150.0, "line_total": 16500.0},
+    {"description": "Junior Software Engineer", "quantity": 85, "unit_price": 98.0, "line_total": 8330.0},
+    {"description": "Cloud Hosting - Standard Instance", "quantity": 12, "unit_price": 304.0, "line_total": 3648.0},
+    {"description": "Technical Support Pack (24x7)", "quantity": 1, "unit_price": 1200.0, "line_total": 1200.0},
+    {"description": "Emergency On-Call Surcharge", "quantity": 1, "unit_price": 750.0, "line_total": 750.0}
+  ],
+  "tax_amount": 2510.31,
+  "grand_total": 32938.31
+}</pre></details>
+
+  <h2 style="font-size:19px">✉️ Auto-drafted Vendor Dispute Email</h2>
+<pre>Subject: Invoice INV-2025-0187 - Billing Discrepancies Under Our Agreement
+
+Dear Northwind Digital Solutions LLC Accounts Receivable Team,
+
+We have completed our review of invoice INV-2025-0187 dated 2025-03-04 (billed total $32,938.31) against the terms of our agreement effective 2025-01-01 through 2025-12-31. We identified the following discrepancies:
+
+1. Unapproved Line Item (Line 5: Emergency On-Call Surcharge) - variance $750.00
+   Contract/Rule: Section 6.1: "Services not listed in Section 3 may not be billed without a written change order signed by both parties."
+   ...
+
+Please issue a credit note for $2,874.04 and send a corrected invoice, which should total $30,064.27.
+
+Kind regards,
+Accounts Payable Department</pre>
+  <p class="note">Static preview of the dashboard layout using the demo invoice. The real app is interactive and runs with <code>streamlit run app.py</code>.</p>
+</main>
+</div>
+</body>
+</html>
